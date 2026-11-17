@@ -9,3 +9,10 @@ logging:
     com.zxcv.springbootspringmvc: INFO
     com.zxcv.springbootspringmvc.common.logging.RequestLoggingFilter: INFO
     com.zxcv.springbootspringmvc.common.httpclient.HttpLoggingInterceptor: INFO
+
+app:
+  security:
+    users:
+      - username: ${APP_SECURITY_ADMIN_USERNAME}
+        password: ${APP_SECURITY_ADMIN_PASSWORD}
+        roles: [ USER, ADMIN ]
