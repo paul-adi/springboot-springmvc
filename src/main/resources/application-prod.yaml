@@ -16,3 +16,5 @@ app:
       - username: ${APP_SECURITY_ADMIN_USERNAME}
         password: ${APP_SECURITY_ADMIN_PASSWORD}
         roles: [ USER, ADMIN ]
+    jwt:
+      secret: ${APP_SECURITY_JWT_SECRET}
