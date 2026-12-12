@@ -4,6 +4,10 @@ spring:
   threads:
     virtual:
       enabled: true
+  http:
+    serviceclient:
+      mock-service:
+        base-url: ${app.clients.mock-service.base-url}
   task:
     execution:
       thread-name-prefix: async-
