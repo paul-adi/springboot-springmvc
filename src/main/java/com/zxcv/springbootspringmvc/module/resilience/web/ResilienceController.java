@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.ResourceAccessException;
@@ -27,6 +28,11 @@ public class ResilienceController {
             log.warn("service is unavailable, using default value. Exception summary : {}", ExceptionLogUtils.summarize(ex));
             return new GetTestResponse("Fallback", "Guest", "Default message");// fallback
         }
+    }
+
+    @GetMapping("/concurrency-limit-test")
+    public String concurrencyLimitTest(@RequestParam int no) {
+        return resilienceService.concurrencyLimitTest(no);
     }
 
 }
