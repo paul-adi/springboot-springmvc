@@ -66,3 +66,16 @@ app:
   clients:
     mock-service:
       base-url: http://localhost:9999/mock-service
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      mock-service: # must match the name in @CircuitBreaker
+        sliding-window-size: 5 # calculate from the last 5 calls
+        minimum-number-of-calls: 5 # wait for at least 5 calls before calculating
+        failure-rate-threshold: 50 # open if 50% or more of the calls failed
+        wait-duration-in-open-state: 10s # after this, allow some calls to check the service
+        permitted-number-of-calls-in-half-open-state: 2
+        record-exceptions: # only these are counted as failures
+          - org.springframework.web.client.ResourceAccessException
+          - org.springframework.web.client.HttpServerErrorException

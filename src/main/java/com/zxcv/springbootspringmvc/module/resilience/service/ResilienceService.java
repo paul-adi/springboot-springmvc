@@ -2,6 +2,7 @@ package com.zxcv.springbootspringmvc.module.resilience.service;
 
 import com.zxcv.springbootspringmvc.module.httpinterface.client.MockServiceClient;
 import com.zxcv.springbootspringmvc.module.httpinterface.dto.GetTestResponse;
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
@@ -44,6 +45,16 @@ public class ResilienceService {
         Thread.sleep(Duration.ofSeconds(2)); // simulate a slow call
         log.info("Request {} finished", no);
         return "Request " + no + " done";
+    }
+
+    // circuit breaker states :
+    // - CLOSED : normal, all calls are allowed
+    // - OPEN : server has a problem, new calls are rejected
+    // - HALF_OPEN : allow some calls to check if the server has recovered
+    @CircuitBreaker(name = "mock-service")
+    public GetTestResponse circuitBreakerTest() {
+        log.info("Calling mock-service...");
+        return mockServiceClient.getTest("John Doe", "Hello!");
     }
 
 }
