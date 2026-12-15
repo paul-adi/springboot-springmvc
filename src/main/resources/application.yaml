@@ -17,6 +17,12 @@ spring:
       shutdown:
         await-termination: true
         await-termination-period: 30s
+  cache:
+    cache-names: greetings, last-known-greetings
+    caffeine:
+      # each cache-name has 100 max size
+      # recordStats is for metrics
+      spec: maximumSize=100,expireAfterWrite=10s,recordStats
 
 server:
   port: 8080
