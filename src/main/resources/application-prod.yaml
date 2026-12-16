@@ -1,4 +1,11 @@
 # Activate with argument "--spring.profiles.active=prod"
+spring:
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD}
+
 logging:
   structured:
     format:
