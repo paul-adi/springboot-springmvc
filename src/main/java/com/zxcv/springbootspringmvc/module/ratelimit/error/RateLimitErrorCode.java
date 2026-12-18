@@ -7,7 +7,8 @@ import org.springframework.http.HttpStatus;
 @RequiredArgsConstructor
 public enum RateLimitErrorCode implements ErrorCode {
 
-    TOO_MANY_REQUESTS(HttpStatus.TOO_MANY_REQUESTS, "RATE-429", "Too many requests, please try again later");
+    TOO_MANY_REQUESTS(HttpStatus.TOO_MANY_REQUESTS, "RATE-429", "Too many requests, please try again later"),
+    UNAVAILABLE(HttpStatus.SERVICE_UNAVAILABLE, "RATE-503", "Service is temporarily unavailable, please try again later");
 
     private final HttpStatus status;
     private final String code;

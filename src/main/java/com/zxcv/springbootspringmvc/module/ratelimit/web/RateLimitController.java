@@ -14,9 +14,10 @@ public class RateLimitController {
 
     private final RateLimitService rateLimitService;
 
+    // failOpen is a request param only for testing, in a real API the server decides it per endpoint
     @GetMapping("/check")
-    public String check(@RequestParam String user) {
-        rateLimitService.check(user);
+    public String check(@RequestParam String user, @RequestParam boolean failOpen) {
+        rateLimitService.check(user, failOpen);
         return "Hello " + user;
     }
 
