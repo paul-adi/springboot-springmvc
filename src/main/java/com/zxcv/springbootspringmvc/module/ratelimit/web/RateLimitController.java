@@ -1,5 +1,6 @@
 package com.zxcv.springbootspringmvc.module.ratelimit.web;
 
+import com.zxcv.springbootspringmvc.module.ratelimit.annotation.RateLimit;
 import com.zxcv.springbootspringmvc.module.ratelimit.service.RateLimitService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,8 +18,20 @@ public class RateLimitController {
     // failOpen is a request param only for testing, in a real API the server decides it per endpoint
     @GetMapping("/check")
     public String check(@RequestParam String user, @RequestParam boolean failOpen) {
-        rateLimitService.check(user, failOpen);
+        rateLimitService.check(user, 5, failOpen);
         return "Hello " + user;
+    }
+
+    @RateLimit(limit = 4)
+    @GetMapping("/check-with-annotation")
+    public String checkWithAnnotation() {
+        return "Hello";
+    }
+
+    @RateLimit(limit = 4, failOpen = false)
+    @GetMapping("/check-with-annotation-fail-closed")
+    public String checkWithAnnotationFailClosed() {
+        return "Hello";
     }
 
 }

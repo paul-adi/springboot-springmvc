@@ -17,12 +17,11 @@ import java.time.Instant;
 @RequiredArgsConstructor
 public class RateLimitService {
 
-    private static final int LIMIT = 5;// max requests per window
     private static final Duration WINDOW = Duration.ofMinutes(1);
 
     private final StringRedisTemplate redisTemplate;
 
-    public void check(String user, boolean failOpen) {
+    public void check(String user, int limit, boolean failOpen) {
         // the counter starts again from 0 at every new minute on the clock
         long window = Instant.now().getEpochSecond() / WINDOW.toSeconds();
         String key = "rate-limit:" + user + ":" + window;
@@ -45,8 +44,8 @@ public class RateLimitService {
             throw new BusinessException(RateLimitErrorCode.UNAVAILABLE, ex);
         }
 
-        log.info("Rate limit. User : {}. Count : {} / {}", user, count, LIMIT);
-        if (count != null && count > LIMIT) {
+        log.info("Rate limit. User : {}. Count : {} / {}", user, count, limit);
+        if (count != null && count > limit) {
             throw new BusinessException(RateLimitErrorCode.TOO_MANY_REQUESTS);
         }
     }
