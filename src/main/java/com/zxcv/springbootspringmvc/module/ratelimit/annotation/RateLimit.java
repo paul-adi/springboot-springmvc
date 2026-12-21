@@ -13,4 +13,6 @@ public @interface RateLimit {
 
     boolean failOpen() default true; // if Redis is down (true = allow, false = reject)
 
+    String key() default ""; // SpEL, e.g. "#user". Empty = one counter for all callers
+
 }

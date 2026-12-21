@@ -21,10 +21,10 @@ public class RateLimitService {
 
     private final StringRedisTemplate redisTemplate;
 
-    public void check(String user, int limit, boolean failOpen) {
+    public void check(String identifier, int limit, boolean failOpen) {
         // the counter starts again from 0 at every new minute on the clock
         long window = Instant.now().getEpochSecond() / WINDOW.toSeconds();
-        String key = "rate-limit:" + user + ":" + window;
+        String key = "rate-limit:" + identifier + ":" + window;
         Long count;
         try {
             count = redisTemplate.opsForValue().increment(key);// add 1 to the counter, a new key starts at 1
@@ -34,17 +34,17 @@ public class RateLimitService {
         } catch (DataAccessException ex) {
             if (failOpen) {
                 // fail open : if Redis is down, allow the request instead of blocking everyone
-                log.warn("Rate limit check skipped, Redis is unavailable. User : {}. Exception summary : {}",
-                        user, ExceptionLogUtils.summarize(ex));
+                log.warn("Rate limit check skipped, Redis is unavailable. Identifier : {}. Exception summary : {}",
+                        identifier, ExceptionLogUtils.summarize(ex));
                 return;
             }
             // fail closed : if Redis is down, reject the request because the limit can't be checked
-            log.error("Rate limit check failed, request is rejected. User : {}. Exception summary : {}",
-                    user, ExceptionLogUtils.summarize(ex));
+            log.error("Rate limit check failed, request is rejected. Identifier : {}. Exception summary : {}",
+                    identifier, ExceptionLogUtils.summarize(ex));
             throw new BusinessException(RateLimitErrorCode.UNAVAILABLE, ex);
         }
 
-        log.info("Rate limit. User : {}. Count : {} / {}", user, count, limit);
+        log.info("Rate limit. Identifier : {}. Count : {} / {}", identifier, count, limit);
         if (count != null && count > limit) {
             throw new BusinessException(RateLimitErrorCode.TOO_MANY_REQUESTS);
         }

@@ -34,4 +34,10 @@ public class RateLimitController {
         return "Hello";
     }
 
+    @RateLimit(key = "#user", limit = 3)
+    @GetMapping("/check-with-annotation-per-user")
+    public String checkWithAnnotationPerUser(@RequestParam String user) {
+        return "Hello " + user;
+    }
+
 }
