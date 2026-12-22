@@ -1,5 +1,6 @@
 package com.zxcv.springbootspringmvc.module.ratelimit.web;
 
+import com.zxcv.springbootspringmvc.module.aop.annotation.LogExecutionTime;
 import com.zxcv.springbootspringmvc.module.ratelimit.annotation.RateLimit;
 import com.zxcv.springbootspringmvc.module.ratelimit.service.RateLimitService;
 import lombok.RequiredArgsConstructor;
@@ -37,6 +38,13 @@ public class RateLimitController {
     @RateLimit(key = "#user", limit = 3)
     @GetMapping("/check-with-annotation-per-user")
     public String checkWithAnnotationPerUser(@RequestParam String user) {
+        return "Hello " + user;
+    }
+
+    @LogExecutionTime
+    @RateLimit(key = "#user", limit = 2)
+    @GetMapping("/order-test")
+    public String orderTest(@RequestParam String user) {
         return "Hello " + user;
     }
 
