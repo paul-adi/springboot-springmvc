@@ -1,5 +1,6 @@
 package com.zxcv.springbootspringmvc.module.async.web;
 
+import com.zxcv.springbootspringmvc.common.logging.ExceptionLogUtils;
 import com.zxcv.springbootspringmvc.module.async.service.AsyncService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 @Slf4j
 @RestController
@@ -44,6 +46,19 @@ public class AsyncController {
         var orders = asyncService.getData("orders").join();
         var points = asyncService.getData("points").join();
         return List.of(profile, orders, points);
+    }
+
+    @GetMapping("/get-data-parallel-safe")
+    public List<String> getDataParallelSafe(@RequestParam String mode) {// mode : normal, error, slow
+        var profile = asyncService.getData("profile");
+        var orders = asyncService.getOrders(mode)
+                .orTimeout(3, TimeUnit.SECONDS)// stop waiting after 3 sec
+                .exceptionally(ex -> {// runs on error or timeout
+                    log.warn("Failed to get orders, using default value. Exception summary : {}", ExceptionLogUtils.summarize(ex));
+                    return "orders unavailable";
+                });
+
+        return List.of(profile.join(), orders.join());
     }
 
 }

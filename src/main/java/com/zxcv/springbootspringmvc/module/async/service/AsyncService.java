@@ -29,4 +29,16 @@ public class AsyncService {
         return CompletableFuture.completedFuture(name + " data");
     }
 
+    @Async
+    @SneakyThrows
+    public CompletableFuture<String> getOrders(String mode) {
+        log.info("Getting orders...");
+        if ("error".equals(mode)) {
+            throw new IllegalStateException("Order service is down");
+        }
+        Thread.sleep(Duration.ofSeconds("slow".equals(mode) ? 10 : 2));
+        log.info("Got orders");
+        return CompletableFuture.completedFuture("orders data");
+    }
+
 }
