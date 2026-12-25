@@ -13,10 +13,11 @@ spring:
       thread-name-prefix: async-
       propagate-context: true
       simple:
-        concurrency-limit: 100
+        concurrency-limit: 100 # max async tasks running at the same time
+        reject-tasks-when-limit-reached: false # false = the caller waits, true = throw
       shutdown:
-        await-termination: true
-        await-termination-period: 30s
+        await-termination: true # on shutdown, wait for running tasks
+        await-termination-period: 30s # but not longer than this
   data:
     redis:
       host: localhost
