@@ -83,6 +83,8 @@ app:
   clients:
     mock-service:
       base-url: http://localhost:9999/mock-service
+  scheduling:
+    enabled: false # false = turn off all scheduled jobs
 
 resilience4j:
   circuitbreaker:
