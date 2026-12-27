@@ -25,3 +25,6 @@ app:
         roles: [ USER, ADMIN ]
     jwt:
       secret: ${APP_SECURITY_JWT_SECRET}
+  scheduling:
+    enabled: true
+    report-cron: "0 0 2 * * *" # every day at 02:00

@@ -27,4 +27,10 @@ public class SchedulingJob {
         log.info("Fixed rate job finished");
     }
 
+    // the schedule is in application.yaml, so it can be different per environment
+    @Scheduled(cron = "${app.scheduling.report-cron}", zone = "Asia/Jakarta")
+    public void reportJob() {
+        log.info("Creating report...");
+    }
+
 }
