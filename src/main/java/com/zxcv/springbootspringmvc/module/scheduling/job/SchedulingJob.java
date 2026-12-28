@@ -1,11 +1,13 @@
 package com.zxcv.springbootspringmvc.module.scheduling.job;
 
+import com.zxcv.springbootspringmvc.common.logging.ExceptionLogUtils;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import java.time.Duration;
+import java.util.List;
 
 @Slf4j
 @Component
@@ -31,6 +33,33 @@ public class SchedulingJob {
     @Scheduled(cron = "${app.scheduling.report-cron}", zone = "Asia/Jakarta")
     public void reportJob() {
         log.info("Creating report...");
+    }
+
+    // one error stops the loop, so jane never gets the invoice
+    @Scheduled(cron = "*/5 * * * * *", zone = "Asia/Jakarta")
+    public void sendInvoiceJob() {
+        for (var user : List.of("john", "error", "jane")) {
+            sendInvoice(user);
+        }
+    }
+
+    // one error only affects one user
+    @Scheduled(cron = "*/5 * * * * *", zone = "Asia/Jakarta")
+    public void sendInvoiceSafeJob() {
+        for (var user : List.of("john", "error", "jane")) {
+            try {
+                sendInvoice(user);
+            } catch (Exception ex) {
+                log.error("Failed to send invoice to {}. Exception summary : {}", user, ExceptionLogUtils.summarize(ex));
+            }
+        }
+    }
+
+    private void sendInvoice(String user) {
+        if ("error".equals(user)) {
+            throw new IllegalStateException("Invoice service is down");
+        }
+        log.info("Invoice sent to {}", user);
     }
 
 }
