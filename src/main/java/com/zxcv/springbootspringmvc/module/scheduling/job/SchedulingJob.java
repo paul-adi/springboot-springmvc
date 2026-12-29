@@ -1,6 +1,8 @@
 package com.zxcv.springbootspringmvc.module.scheduling.job;
 
 import com.zxcv.springbootspringmvc.common.logging.ExceptionLogUtils;
+import com.zxcv.springbootspringmvc.module.scheduling.service.JobLockService;
+import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -11,7 +13,10 @@ import java.util.List;
 
 @Slf4j
 @Component
+@RequiredArgsConstructor
 public class SchedulingJob {
+
+    private final JobLockService jobLockService;
 
     @SneakyThrows
     @Scheduled(fixedDelayString = "2s")// wait 2 sec after the previous run is finished
@@ -32,6 +37,11 @@ public class SchedulingJob {
     // the schedule is in application.yaml, so it can be different per environment
     @Scheduled(cron = "${app.scheduling.report-cron}", zone = "Asia/Jakarta")
     public void reportJob() {
+        // lock time must be shorter than the schedule (10 sec), so the next run can get the lock
+        if (!jobLockService.tryLock("report-job", Duration.ofSeconds(8))) {
+            log.info("Report job skipped, another instance is running it");
+            return;
+        }
         log.info("Creating report...");
     }
 
