@@ -1,4 +1,4 @@
-package com.zxcv.springbootspringmvc.module.httpinterface;
+package com.zxcv.springbootspringmvc.module.httpinterface.web;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
@@ -25,7 +25,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest
 @AutoConfigureMockMvc
-class HttpInterfaceControllerTests {
+class HttpInterfaceControllerTest {
 
     // fake mock-service on a random port, so the test does not need the real one to be running
     private static HttpServer server;

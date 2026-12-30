@@ -1,4 +1,4 @@
-package com.zxcv.springbootspringmvc.module.springsecurity;
+package com.zxcv.springbootspringmvc.module.springsecurity.web;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,7 +14,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest
 @AutoConfigureMockMvc
-class SpringSecurityControllerTests {
+class SpringSecurityControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
